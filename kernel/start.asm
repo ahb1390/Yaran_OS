@@ -1,25 +1,22 @@
-; Yaran OS startup with Multiboot header
-[BITS 32]
-
 section .multiboot
 align 8
-multiboot_header:
-    dd 0x1BADB002          ; magic
-    dd 0x00000003          ; flags (align modules + memory info)
-    dd -(0x1BADB002 + 0x00000003)  ; checksum
+header_start:
+    dd 0x1BADB002
+    dd 0x00000003
+    dd -(0x1BADB002 + 0x00000003)
 
 section .text
 global _start
 extern main
 
 _start:
-    mov esp, stack_top     ; set up 16KB stack
-    call main              ; jump to kernel C code
+    mov esp, stack_top
+    call main
     cli
     hlt
 
 section .bss
 align 16
 stack_bottom:
-    resb 16384             ; 16 KB stack
+    resb 65536            ; ★ 64 KB stack – enough for games
 stack_top:
