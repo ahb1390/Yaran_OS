@@ -1,10 +1,9 @@
-ENTRY(main)
+ENTRY(_start)
 
 SECTIONS
 {
     . = 1M;
 
-    /* Multiboot header must come first */
     .multiboot : {
         KEEP(*(.multiboot))
     }
