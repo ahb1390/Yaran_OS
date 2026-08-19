@@ -259,6 +259,10 @@ static void run_command(char *cmd_line)
         minesweeper_game();
     } else if (strcmp(command, "vi") == 0) {
         cmd_vi(skip_spaces(p));
+    } else if (strcmp(command, "bash") == 0) {
+        extern void bash_main(void);
+        vga_print("Starting Bash Shell...\n\n");
+        bash_main();
     } else {
         vga_print("Dastoore na shenakhte shod: ");
         vga_print(command);

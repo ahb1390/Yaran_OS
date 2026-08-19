@@ -6,6 +6,7 @@
 #include "../vfs/vfs.h"
 #include "../shell/shell.h"
 #include "../../lib/lib.h"
+#include "../../apps/bash/bash.h"
 
 static void type_text(const char *str, char attr, int delay) {
     while (*str) {
@@ -32,7 +33,7 @@ void main(void) {
     vga_print_attr("\n", 0x1F);
 
     vga_print_attr("  Kernel  : YaranOS 32-bit v4.3 LTSC \n", 0x1F);
-    vga_print_attr("  Shell   : Yaran Shell v1.2\n", 0x1F);
+    vga_print_attr("  Shell   : Yaran Shell v1.2 + Bash 1.0\n", 0x1F);
     vga_print_attr("  Author  : amir hossein\n", 0x1F);
     vga_print_attr("  License : GNU GPL v3\n", 0x1F);
 
@@ -43,5 +44,7 @@ void main(void) {
     pit_init();
     vfs_init();
 
+    /* Boot directly into Yaran Shell (default) */
+    /* To use Bash, type 'bash' command in Yaran Shell */
     shell_run();
 }

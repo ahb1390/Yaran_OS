@@ -29,6 +29,7 @@ OBJS = kernel/start.o \
 	   games/minesweeper.o \
 	   kernel/drivers/power.o \
 	   apps/vi.o \
+	   apps/bash/bash.o \
 
 # Final ISO image
 all: yaran-os.iso
