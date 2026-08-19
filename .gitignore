@@ -1,1 +1,10 @@
-Nothing should be ignored based on the provided file changes. The only modified file is 'apps/vi.c', which is a source code file and should not be added to .gitignore.
+```
+# Compiled and build artifacts
+*.binary
+*.o
+*.obj
+# Logs and temp files
+*.log
+*.tmp
+*.swp
+```
