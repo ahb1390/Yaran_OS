@@ -60,6 +60,45 @@ int itoa(int num, char *buf) {
     return i;
 }
 
+void strcat(char *dst, const char *src) {
+    while (*dst) dst++;
+    while (*src) *dst++ = *src++;
+    *dst = '\0';
+}
+
+int sprintf(char *buf, const char *fmt, ...) {
+    /* Very simple sprintf implementation for basic %s and %c */
+    int len = 0;
+    const char *p = fmt;
+    void *arg = (void *)&fmt + 4;  /* First argument after fmt */
+    
+    while (*p) {
+        if (*p == '%') {
+            p++;
+            if (*p == 's') {
+                char *str = *(char **)arg;
+                arg += 4;
+                while (*str) buf[len++] = *str++;
+            } else if (*p == 'c') {
+                int c = *(int *)arg;
+                arg += 4;
+                buf[len++] = (char)c;
+            } else if (*p == 'd') {
+                int num = *(int *)arg;
+                arg += 4;
+                char numbuf[12];
+                int numlen = itoa(num, numbuf);
+                for (int i = 0; i < numlen; i++) buf[len++] = numbuf[i];
+            }
+        } else {
+            buf[len++] = *p;
+        }
+        p++;
+    }
+    buf[len] = '\0';
+    return len;
+}
+
 static unsigned int _seed = 1;
 void srand(unsigned int seed) { _seed = seed; }
 int rand_int(int max) {

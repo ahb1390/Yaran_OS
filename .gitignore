@@ -1,4 +1,15 @@
+```
+# Compiled and build artifacts
 *.o
-*.elf
-iso/
-yaran-os.iso
+*.obj
+*.out
+# Dependencies
+node_modules/
+# Logs and temp files
+*.log
+*.tmp
+*.swp
+# Editors
+.vscode/
+.idea/
+```

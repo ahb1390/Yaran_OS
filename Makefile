@@ -7,7 +7,7 @@ CFLAGS   = -m32 -ffreestanding -fno-pie -nostdlib -I. -fno-stack-protector
 ASMFLAGS = -f elf32
 LDFLAGS  = -m elf_i386 -T kernel/link.ld
 
-# All object files (kernel modules + lib + games)
+# All object files (kernel modules + lib + games + apps)
 OBJS = kernel/start.o \
        kernel/core/main.o \
        kernel/drivers/vga.o \
@@ -28,6 +28,7 @@ OBJS = kernel/start.o \
 	   games/breakout.o \
 	   games/minesweeper.o \
 	   kernel/drivers/power.o \
+	   apps/vi.o \
 
 # Final ISO image
 all: yaran-os.iso
@@ -58,6 +59,10 @@ games/%.o: games/%.c
 
 kernel/drivers/%.o: kernel/drivers/%.c
 	$(CC) $(CFLAGS) -c $< -o $@
+
+apps/%.o: apps/%.c
+	$(CC) $(CFLAGS) -c $< -o $@
+
 # Run in QEMU
 run: yaran-os.iso
 	qemu-system-x86_64 -cdrom yaran-os.iso

@@ -97,6 +97,7 @@ static void cmd_help(void)
     vga_print("  pakf <nam>     - hazf file\n");
     vga_print("  virayesh <nam> - virayesh file (sadeh)\n");
     vga_print("  neveshtan <nam> <matn>  - neveshtan matn dar file\n");
+    vga_print("  vi <nam>       - virayeshgar vi baraye virayesh file\n");
     vga_print("  snake          - bazie Snake!\n");
     vga_print("  2048           - bazie 2048!\n");
     vga_print("  tetris         - bazie Tetris!\n");
@@ -256,6 +257,8 @@ static void run_command(char *cmd_line)
     } else if (strcmp(command, "minesweeper") == 0) {
         extern void minesweeper_game(void);
         minesweeper_game();
+    } else if (strcmp(command, "vi") == 0) {
+        cmd_vi(skip_spaces(p));
     } else {
         vga_print("Dastoore na shenakhte shod: ");
         vga_print(command);
